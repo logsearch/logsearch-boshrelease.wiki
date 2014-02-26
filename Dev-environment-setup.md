@@ -37,7 +37,8 @@ $ bosh stemcells
 (*) Currently in-use
 
 Stemcells total: 1
-``
+```
+
   3.  Upload the latest logsearch-boshrelease
 ```
 $ bosh -n upload release releases/logsearch-2.yml
