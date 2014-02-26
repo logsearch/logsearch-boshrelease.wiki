@@ -111,7 +111,7 @@ VMs total: 6
   6. Open up ElasticHQ - [http://10.244.2.2/_plugin/HQ](http://10.244.2.2/_plugin/HQ)
   7. Run the tests
 ```
-bundle exec rspec
+RESTCLIENT_LOG=stdout API_URL="http://10.244.2.2" INGESTOR_HOST="10.244.2.14" bundle exec rspec
 ```
 
 ### Create a dev release
