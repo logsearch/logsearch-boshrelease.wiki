@@ -69,4 +69,4 @@ bosh -n deploy
 $ bosh create release --final
 ```
 2.  Commit final release
-3.  This should trigger a build
+3.  This should trigger the [logsearch build pipeline](http://jenkins.cityindex.logsearch.io/view/logsearch-cluster/)
