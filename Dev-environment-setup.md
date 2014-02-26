@@ -26,6 +26,16 @@ Director
      * `bosh upload stemcell https://bosh-jenkins-artifacts.s3.amazonaws.com/bosh-stemcell/warden/bosh-stemcell-40-warden-boshlite-ubuntu.tgz` will add the a stemcell to your bosh-lite environment
      * ```
 $ bosh stemcells
+
++-----------------------------+---------+-----------------------------------------------+
+| Name                        | Version | CID                                           |
++-----------------------------+---------+-----------------------------------------------+
+| bosh-warden-boshlite-ubuntu | 40      | stemcell-178b0ad1-97ce-4e4a-a07c-4444488080e5 |
++-----------------------------+---------+-----------------------------------------------+
+
+(*) Currently in-use
+
+Stemcells total: 1
 ``
   3.  Upload the latest logsearch-boshrelease
 ```
