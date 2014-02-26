@@ -24,7 +24,8 @@ Director
   2. Add the latest warden stemcell (base image)
      * `$ bosh public stemcells --full` will give you the download urls
      * `bosh upload stemcell https://bosh-jenkins-artifacts.s3.amazonaws.com/bosh-stemcell/warden/bosh-stemcell-40-warden-boshlite-ubuntu.tgz` will add the a stemcell to your bosh-lite environment
-     * ```
+     * 
+```
 $ bosh stemcells
 
 +-----------------------------+---------+-----------------------------------------------+
