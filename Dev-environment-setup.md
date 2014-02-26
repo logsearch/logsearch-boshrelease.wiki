@@ -1,4 +1,4 @@
-# Deploy logsearch-boshrelease onto a local bosh-lite VM
+### Deploy logsearch-boshrelease onto a local bosh-lite VM
 1.  [Install bosh-lite](https://github.com/cloudfoundry/bosh-lite#installation) - this guide assumes use of the [Virtualbox provider](https://github.com/cloudfoundry/bosh-lite#using-the-virtualbox-provider).  It takes about 30 min to download everything on a reasonable internet connection
 
 At the end of this process you should be able to run `bosh status` and see something like:
@@ -39,3 +39,34 @@ $ bosh -n upload release releases/logsearch-2.yml
 $ bosh vms
 ```
   6. Open up ElasticHQ - [http://10.2.2/_plugins/HQ](http://10.2.2/_plugins/HQ)
+  7. Run the tests
+```
+bundle exec rspec
+```
+
+### Create a dev release
+1.  Install [`bosh-gen`](https://github.com/cloudfoundry-community/bosh-gen)
+```
+gem install bosh-gen
+```
+2.  Make changes (eg, bosh-gen job my-new-job)
+3.  Create a dev release
+```
+bosh -n create release --force
+```
+4.  Upload your new dev release
+```
+bosh -n upload release
+```
+5.  Deploy your new dev release
+```
+bosh -n deploy
+```
+
+### Publish a final release
+1.  Commit all changes, upload all blobs etc
+```
+$ bosh create release --final
+```
+2.  Commit final release
+3.  This should trigger a build
