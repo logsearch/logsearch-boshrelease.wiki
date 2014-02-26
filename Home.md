@@ -1,1 +1,1 @@
-Welcome to the logsearch-boshrelease wiki!
+[[Dev environment setup]]
