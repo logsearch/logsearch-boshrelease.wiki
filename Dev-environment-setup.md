@@ -108,7 +108,7 @@ Task 4 done
 
 VMs total: 6
 ```
-  6. Open up ElasticHQ - [http://10.244.2.2/_plugins/HQ](http://10.244.2.2/_plugins/HQ)
+  6. Open up ElasticHQ - [http://10.244.2.2/_plugin/HQ](http://10.244.2.2/_plugin/HQ)
   7. Run the tests
 ```
 bundle exec rspec
