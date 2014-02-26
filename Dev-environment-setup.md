@@ -44,13 +44,71 @@ Stemcells total: 1
 $ bosh -n upload release releases/logsearch-2.yml
 ```
   4.  Create a deployment of this release
+     * Copy `examples/bosh-lite.yml` into your bosh-lite deployments folder (eg `/path/to/bosh-lite/deployments/logsearch.yml`
+     * Edit `/path/to/bosh-lite/deployments/logsearch.yml` and ensure that `director_uuid:` matches the value you get from `bosh status`
+     * Set your current deployment to `/path/to/bosh-lite/deployments/logsearch.yml` & deploy!
 ```
+logsearch-boshrelease (       1) mrdavidlaing/Dev/logsearch-boshrelease$ bosh deployment ~/Dev/bosh-lite/deployments/logsearch.yml
+Deployment set to `/Users/mrdavidlaing/Dev/bosh-lite/deployments/logsearch.yml'
+logsearch-boshrelease (       1) mrdavidlaing/Dev/logsearch-boshrelease$ bosh -n deploy
+Getting deployment properties from director...
+Unable to get properties list from director, trying without it...
+Compiling deployment manifest...
+
+Director task 3
+
+Preparing deployment
+  binding deployment (00:00:00)                                                                     
+  binding releases (00:00:00)                                                                       
+  binding existing deployment (00:00:00)                                                            
+  binding resource pools (00:00:00)                                                                 
+  binding stemcells (00:00:00)                                                                      
+  binding templates (00:00:00)                                                                      
+  binding properties (00:00:00)                                                                     
+  binding unallocated VMs (00:00:00)                                                                
+  binding instance networks (00:00:00)                                                              
+Done                    9/9 00:00:00                                                                
+
+Preparing package compilation
+
+Compiling packages
+java7/1, logstash/1, redis/1        |                        | 0/4 00:00:09  ETA: --:--:-- 
+... snip ...
+  Started updating job elasticsearch_autoscale: elasticsearch_autoscale/0 (canary)
+     Done updating job elasticsearch_autoscale: elasticsearch_autoscale/0 (canary) (00:00:43)
+     Done updating job elasticsearch_autoscale (00:00:43)
+
+Task 3 done
+
+Started		2014-02-26 10:26:05 UTC
+Finished	2014-02-26 10:30:47 UTC
+Duration	00:04:42
+
+Deployed `logsearch.yml' to `Bosh Lite Director'
 ```
   5.  See the vms in your deployment
 ```
 $ bosh vms
+Deployment `logsearch'
+
+Director task 4
+
+Task 4 done
+
++----------------------------+---------+---------------+-------------+
+| Job/index                  | State   | Resource Pool | IPs         |
++----------------------------+---------+---------------+-------------+
+| api/0                      | running | warden        | 10.244.2.2  |
+| elasticsearch_autoscale/0  | running | warden        | 10.244.2.22 |
+| elasticsearch_persistent/0 | running | warden        | 10.244.2.6  |
+| ingestor/0                 | running | warden        | 10.244.2.14 |
+| log_parser/0               | running | warden        | 10.244.2.18 |
+| queue/0                    | running | warden        | 10.244.2.10 |
++----------------------------+---------+---------------+-------------+
+
+VMs total: 6
 ```
-  6. Open up ElasticHQ - [http://10.2.2/_plugins/HQ](http://10.2.2/_plugins/HQ)
+  6. Open up ElasticHQ - [http://10.244.2.2/_plugins/HQ](http://10.244.2.2/_plugins/HQ)
   7. Run the tests
 ```
 bundle exec rspec
