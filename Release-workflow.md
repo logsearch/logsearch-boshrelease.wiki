@@ -1,8 +1,76 @@
-1. Create an issue about the problem / feature
-1. When starting to work on it, developer assigns it to themselves
-1. Commit changes…
-1. If it needs further discussion, it goes to a PR
-1. Otherwise, it just goes directly onto `develop`
-1. Once it lands on `develop`, update the issue and put it into a milestone named after the upcoming release
-1. Once it successfully goes out into our meta or cityindex deployment, close the issue
-1. Once a new release is created, close the milestone and create a new one for the next release
+## Working Towards Releases
+
+There should always be a milestone named after upcoming releases. Assign issues to it when they're slated for it.
+
+In general...
+
+0. Create an issue about a problem or feature.
+0. When starting to work on it, the developer assigns it to themselves.
+0. Commit changes…
+   1. If it needs further discussion, it goes to a PR
+   1. Otherwise, it just goes directly onto `develop`
+0. Once it lands on `develop`, update the issue and put it into a milestone named after the upcoming release
+0. Internally, once we've successfully deployed a dev release out into our meta or cityindex deployment, we close the issues.
+0. Once a new release is created, close the milestone and create a new one for the next release
+
+
+## Creating Releases
+
+0. Figure out which release you'll be creating next...
+
+        git tag -l
+        RELEASE_NUM=12
+
+0. Ensure you're on the latest develop branch...
+
+        git checkout develop
+        git pull --ff-only origin develop
+
+0. Ensure you've deployed everything and it's all working...
+
+        rake dev_release:create_and_upload_and_deploy
+
+0. Upload any new blobs that you've added and commit those metadata changes...
+
+        bosh upload blobs
+        git commit -m 'upload new blobs for release'
+
+0. Create a final release...
+
+        bosh create release --final
+        git add -u .final_builds releases/index.yml
+        git add releases/logsearch-$RELEASE_NUM.yml
+
+0. Review the logs to create a draft summarizing the release (see Release Notes section)...
+
+        git log master..HEAD
+        vim release.txt
+
+0. Commit, tag, and create release...
+
+        ( echo "Release $RELEASE_NUM" ; echo "" ; cat release.txt ) | git commit -F-
+        git checkout master
+        git merge --ff-only develop
+        git tag v$RELEASE_NUM master
+        git push origin develop master v$RELEASE_NUM
+        ( echo -n "{\"tag_name\":\"v$RELEASE_NUM\",\"name\":\"Release $RELEASE_NUM\",\"body\":\"" ; sed -e 's/"/\\"/g' -e ':a' -e 'N' -e '$!ba' -e 's/\n/\\n/g' release.txt ; echo "\"}" ) | curl -H 'Authorization: token b024358a7eb3b2c40f4e02d6bfc8a53369ba62a2' -d @- https://api.github.com/repos/logsearch/logsearch-boshrelease/releases
+
+
+## Writing Release Notes
+
+You should always include a summary of the release in your commits. There should be three parts:
+
+0. A short, one or two sentence summary of the release which could be relayed to a non-technical manager. If there's a theme to all the included changes, mention it.
+0. If there are any backward incompatibilities, include migration steps for each breaking change.
+0. A list of changes which affect how the software is used or managed. This should roughly correlate to the commits. Reference issue numbers whenever they're available. Keep items limited to "what is" and not "why" - do not include rationale for changes (leave it to the original commit messages or relevant issues).
+
+Here is an example:
+
+ > This simplifies the elasticsearch configuration making it easier to identify where the nodes are running within the bosh
+ > cluster. This also includes a fix for Kibana 3.1.0.
+ > 
+ >  * FIX: proxy configuration to allow GET to field mapping data (#41)
+ >  * FIX: elasticsearch warning about unregistered file appender (#43)
+ >  * ADD: new elasticsearch attributes (job_name, job_index) based on bosh job/index (#38)
+ >  * ADD: static elasticsearch node names based on bosh job/index
+ >  * REMOVE: elasticsearch cloud-aws plugin (#42)
