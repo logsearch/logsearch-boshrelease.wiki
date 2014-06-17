@@ -18,10 +18,10 @@ In general...
 
 0. Figure out which release you'll be creating next...
 
-        git tag -l
+        git tag -l | sort -tv -k2 -n
         RELEASE_NUM=12
 
-0. Ensure you're on the latest develop branch...
+0. Ensure you're on the latest `develop` branch...
 
         git checkout develop
         git pull --ff-only origin develop
@@ -51,9 +51,14 @@ In general...
         ( echo "Release $RELEASE_NUM" ; echo "" ; cat release.txt ) | git commit -F-
         git checkout master
         git merge --ff-only develop
-        git tag v$RELEASE_NUM master
+        git tag v$RELEASE_NUM
         git push origin develop master v$RELEASE_NUM
         ( echo -n "{\"tag_name\":\"v$RELEASE_NUM\",\"name\":\"Release $RELEASE_NUM\",\"body\":\"" ; sed -e 's/"/\\"/g' -e ':a' -e 'N' -e '$!ba' -e 's/\n/\\n/g' release.txt ; echo "\"}" ) | curl -H 'Authorization: token b024358a7eb3b2c40f4e02d6bfc8a53369ba62a2' -d @- https://api.github.com/repos/logsearch/logsearch-boshrelease/releases
+
+0. Cleanup and get back to development...
+
+        rm release.txt
+        git checkout develop
 
 
 ## Writing Release Notes
@@ -62,7 +67,7 @@ You should always include a summary of the release in your commits. There should
 
 0. A short, one or two sentence summary of the release which could be relayed to a non-technical manager. If there's a theme to all the included changes, mention it.
 0. If there are any backward incompatibilities, include migration steps for each breaking change.
-0. A list of changes which affect how the software is used or managed. This should roughly correlate to the commits. Reference issue numbers whenever they're available. Keep items limited to "what is" and not "why" - do not include rationale for changes (leave it to the original commit messages or relevant issues).
+0. A list of changes which affect how the software is used or managed. This should roughly correlate to the commits. Reference issue numbers whenever they're available. Keep items limited to "what is" and not "why"  (leave the "why" discussions in the original commit messages or relevant issues).
 
 Here is an example:
 
