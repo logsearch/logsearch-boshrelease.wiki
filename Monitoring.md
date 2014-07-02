@@ -1,6 +1,8 @@
 ##Operational metrics to watch
 
 * Queue length
+* JVM heap usage
+* ES node disk I/O
 
 ##Data metrics to watch:
 
