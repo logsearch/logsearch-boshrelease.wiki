@@ -53,9 +53,9 @@ In general...
         git merge --ff-only develop
         git tag v$RELEASE_NUM
         git push origin develop master v$RELEASE_NUM
-        ( echo -n "{\"tag_name\":\"v$RELEASE_NUM\",\"name\":\"Release $RELEASE_NUM\",\"body\":\"" ; sed -e 's/"/\\"/g' -e ':a' -e 'N' -e '$!ba' -e 's/\n/\\n/g' release.txt ; echo "\"}" ) | curl -H 'Authorization: token b024358a7eb3b2c40f4e02d6bfc8a53369ba62a2' -d @- https://api.github.com/repos/logsearch/logsearch-boshrelease/releases
+        ( echo -n "{\"tag_name\":\"v$RELEASE_NUM\",\"body\":\"" ; sed -e 's/"/\\"/g' -e ':a' -e 'N' -e '$!ba' -e 's/\n/\\n/g' release.txt ; echo "\"}" ) | curl -H "Authorization: token $GITHUB_TOKEN" -d @- https://api.github.com/repos/logsearch/logsearch-boshrelease/releases
 
-0. Cleanup and get back to development...
+0. Cleanup and get back to developing...
 
         rm release.txt
         git checkout develop
