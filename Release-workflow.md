@@ -38,7 +38,7 @@ In general...
 0. Create a final release...
 
         bosh create release --final
-        git add -u .final_builds releases/index.yml
+        git add -A .final_builds releases/index.yml
         ( cd releases && ln -fs logsearch-$RELEASE_NUM.yml logsearch-latest.yml )
         git add releases/logsearch-$RELEASE_NUM.yml releases/logsearch-latest.yml
 
