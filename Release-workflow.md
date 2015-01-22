@@ -37,26 +37,31 @@ In general...
 
 0. Create a final release...
 
-        bosh create release --final
+        bosh create release --final --with-tarball
         git add -A .final_builds releases/index.yml
         ( cd releases && ln -fs logsearch-$RELEASE_NUM.yml logsearch-latest.yml )
         git add releases/logsearch-$RELEASE_NUM.yml releases/logsearch-latest.yml
 
+0. Upload the tarball artifacts...
+
+        aws s3api put-object --bucket logsearch-boshrelease --key "releases/logsearch-${RELEASE_NUM}.tgz" --body "releases/logsearch-${RELEASE_NUM}.tgz"
+        aws s3api copy-object --bucket logsearch-boshrelease --key "releases/logsearch-latest.tgz" --copy-source "logsearch-boshrelease/releases/logsearch-${RELEASE_NUM}.tgz"
+
 0. Review the logs to create a draft summarizing the release (see Release Notes section)...
 
         git log v$(($RELEASE_NUM-1))..HEAD
-        vim release.txt
+        vim release.md
 
 0. Commit, tag, and create GitHub release...
 
-        ( echo "Release $RELEASE_NUM" ; echo "" ; cat release.txt ) | git commit -F-
+        ( echo "Release $RELEASE_NUM" ; echo "" ; cat release.md ) | git commit -F-
         git tag v$RELEASE_NUM
         git push origin develop v$RELEASE_NUM
-        ( echo -n "{\"tag_name\":\"v$RELEASE_NUM\",\"body\":\"" ; sed -e 's/"/\\"/g' -e ':a' -e 'N' -e '$!ba' -e 's/\n/\\n/g' release.txt ; echo "\"}" ) | curl -H "Authorization: token $GITHUB_TOKEN" -d @- https://api.github.com/repos/logsearch/logsearch-boshrelease/releases
+        ( echo -n "{\"tag_name\":\"v$RELEASE_NUM\",\"body\":\"" ; sed -e 's/"/\\"/g' -e ':a' -e 'N' -e '$!ba' -e 's/\n/\\n/g' release.md ; echo "\"}" ) | curl -H "Authorization: token $GITHUB_TOKEN" -d @- https://api.github.com/repos/logsearch/logsearch-boshrelease/releases
 
 0. Cleanup and get back to developing...
 
-        rm release.txt
+        rm release.md
 
 
 ## Writing Release Notes
